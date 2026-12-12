@@ -45,7 +45,7 @@ Brume is a native macOS app (SwiftUI, Apple silicon, macOS 14 Sonoma or later) t
 ### Privacy
 
 Brume has no account, no telemetry and no analytics. It goes online only to check for updates and to activate a
-licence. This website has no cookies, no trackers and no JavaScript. The full policy is at
+licence. This website has no cookies and no trackers; its only script remembers your light/dark choice in your browser. The full policy is at
 [brume.plumoratech.com/privacy.html](https://brume.plumoratech.com/privacy.html).
 
 ## Download
@@ -100,7 +100,8 @@ distributed as notarized direct downloads for the same reason.
 index.html       Landing page: features, safety, on-device AI, pricing, FAQ, download
 privacy.html     Privacy policy for the app and the website
 404.html         Not-found page (GitHub Pages serves it automatically)
-styles.css       All styles: dark theme first, light theme via prefers-color-scheme
+styles.css       All styles: dark theme first; light theme via the toggle or the system setting
+theme.js         Light/dark toggle (runs in <head> so the saved choice applies before the page paints)
 assets/          App icon (PNG/WebP/SVG), Apple touch icon, Open Graph image (1200×630)
 robots.txt       Allows all crawlers and points to the sitemap
 sitemap.xml      Update <lastmod> when a page changes
@@ -109,18 +110,19 @@ CNAME            Custom domain for GitHub Pages (don't delete it)
 
 ### Security
 
-The pages are static HTML and CSS with no scripts. GitHub Pages can't send custom headers, so each page sets these
-in `<meta>` tags:
+The pages are static HTML and CSS. The only script is `theme.js` (the light/dark toggle, saved in `localStorage`;
+without JavaScript the site follows the system setting and the toggle stays hidden). GitHub Pages can't send custom
+headers, so each page sets these in `<meta>` tags:
 
-- `Content-Security-Policy`: `default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none';
-  form-action 'none'; upgrade-insecure-requests`. No script can run, nothing loads from another site, and forms
-  can't send anywhere.
+- `Content-Security-Policy`: `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;
+  base-uri 'none'; form-action 'none'; upgrade-insecure-requests`. Only this site's own script files can run (no
+  inline or injected code), nothing loads from another site, and forms can't send anywhere.
 - `referrer`: `strict-origin-when-cross-origin`.
 
 To keep this policy working:
 
-- Don't add inline `style="…"` attributes or `<script>` tags; the CSP blocks them. Add a class to `styles.css`
-  instead.
+- Don't add inline `style="…"` attributes or inline `<script>` code; the CSP blocks them. Add a class to
+  `styles.css` or code to a `.js` file instead.
 - Don't add third-party fonts, analytics or embeds.
 
 The JSON-LD block in `index.html` is a data block, not a script, so the CSP allows it.

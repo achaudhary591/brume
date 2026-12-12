@@ -1,5 +1,5 @@
 /* Brume website. Mist motif from the app: soft luminous gradients that resolve into sharp detail.
-   Dark first; light follows the visitor's system setting. No JavaScript, no web fonts (SF via system-ui). */
+   Dark first; light via the header toggle (theme.js) or the system setting. No web fonts (SF via system-ui). */
 :root {
   --bg: #07070d;
   --bg-2: #0d0d18;
@@ -15,10 +15,36 @@
   --mist-x: linear-gradient(100deg, var(--violet), var(--indigo) 50%, var(--cyan));
   --radius: 18px;
   --max: 1120px;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --mist-opacity: .55;
+  --on-mist: #0b0a17;
+  --tag-safe: #34d399;
+  --tag-review: #fbbf24;
+  --tag-never: #f87171;
   color-scheme: dark;
 }
+/* Light theme: chosen with the header toggle (data-theme, set by theme.js), or the system setting without JS. */
+:root[data-theme="light"] {
+  --bg: #f7f7fc;
+  --bg-2: #eeeef8;
+  --surface: rgba(20, 16, 60, 0.035);
+  --surface-2: rgba(20, 16, 60, 0.06);
+  --border: rgba(20, 16, 60, 0.12);
+  --text: #15132b;
+  --muted: #5b5878;
+  --violet: #8b5cf6;
+  --indigo: #5868f0;
+  --cyan: #0891b2;
+  --shadow: rgba(40, 36, 110, 0.22);
+  --mist-opacity: .32;
+  --on-mist: #ffffff;
+  --tag-safe: #047857;
+  --tag-review: #a16207;
+  --tag-never: #b91c1c;
+  color-scheme: light;
+}
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #f7f7fc;
     --bg-2: #eeeef8;
     --surface: rgba(20, 16, 60, 0.035);
@@ -29,6 +55,12 @@
     --violet: #8b5cf6;
     --indigo: #5868f0;
     --cyan: #0891b2;
+    --shadow: rgba(40, 36, 110, 0.22);
+    --mist-opacity: .32;
+    --on-mist: #ffffff;
+  --tag-safe: #047857;
+    --tag-review: #a16207;
+    --tag-never: #b91c1c;
     color-scheme: light;
   }
 }
@@ -56,13 +88,20 @@ img { display: block; max-width: 100%; height: auto; }
 .brand img { width: 30px; height: 30px; border-radius: 8px; }
 .nav { display: flex; gap: 22px; font-size: 15px; color: var(--muted); }
 .nav a:hover { color: var(--text); }
-.top .btn { margin-left: auto; }
+.top .actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.theme-toggle { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; cursor: pointer; color: var(--text);
+  border: 1px solid var(--border); background: var(--surface); transition: background .15s, border-color .15s; }
+.theme-toggle:hover { background: var(--surface-2); border-color: color-mix(in srgb, var(--indigo) 50%, var(--border)); }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle svg { width: 19px; height: 19px; }
+.theme-toggle .moon, [data-theme="light"] .theme-toggle .sun { display: none; }
+[data-theme="light"] .theme-toggle .moon { display: block; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; border-radius: 12px; padding: 11px 18px;
   border: 1px solid var(--border); background: var(--surface); transition: transform .15s, background .15s, border-color .15s; }
 .btn:hover { background: var(--surface-2); border-color: color-mix(in srgb, var(--indigo) 50%, var(--border)); }
-.btn-primary { background: var(--mist-x); color: #0b0a17; border: none; box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--indigo) 70%, transparent); }
+.btn-primary { background: var(--mist-x); color: var(--on-mist); border: none; box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--indigo) 70%, transparent); }
 .btn-primary:hover { transform: translateY(-1px); background: var(--mist-x); }
 .btn-lg { padding: 15px 24px; font-size: 16px; border-radius: 14px; }
 .btn svg { width: 18px; height: 18px; }
@@ -70,7 +109,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* hero */
 .hero { position: relative; overflow: hidden; padding: 96px 0 72px; text-align: center; }
-.mist { position: absolute; inset: -20% -10% auto; height: 760px; pointer-events: none; filter: blur(70px); opacity: .55;
+.mist { position: absolute; inset: -20% -10% auto; height: 760px; pointer-events: none; filter: blur(70px); opacity: var(--mist-opacity);
   background: radial-gradient(40% 50% at 30% 30%, var(--violet), transparent 70%),
               radial-gradient(35% 45% at 70% 35%, var(--cyan), transparent 70%),
               radial-gradient(45% 40% at 50% 70%, var(--indigo), transparent 70%);
@@ -90,7 +129,7 @@ h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 
 /* product illustration (drawn, not a screenshot) */
 .window { position: relative; max-width: 980px; margin: 64px auto 0; border-radius: 22px; border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg-2) 80%, transparent); box-shadow: 0 60px 120px -40px rgba(0,0,0,.6); overflow: hidden; text-align: left; }
+  background: color-mix(in srgb, var(--bg-2) 80%, transparent); box-shadow: 0 60px 120px -40px var(--shadow); overflow: hidden; text-align: left; }
 .win-bar { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
 .win-bar span { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-2); }
 .win-bar b { margin-left: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -142,10 +181,9 @@ h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03
 .plan-row:last-child { border-bottom: 0; }
 .plan-row em { font-style: normal; color: var(--muted); font-size: 13px; }
 .tag { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; align-self: center; }
-.tag.safe { color: #34d399; background: rgba(52,211,153,.12); }
-.tag.review { color: #fbbf24; background: rgba(251,191,36,.12); }
-.tag.never { color: #f87171; background: rgba(248,113,113,.12); }
-@media (prefers-color-scheme: light) { .tag.safe { color: #047857; } .tag.review { color: #a16207; } .tag.never { color: #b91c1c; } }
+.tag.safe { color: var(--tag-safe); background: rgba(52,211,153,.12); }
+.tag.review { color: var(--tag-review); background: rgba(251,191,36,.12); }
+.tag.never { color: var(--tag-never); background: rgba(248,113,113,.12); }
 
 .ai { position: relative; overflow: hidden; }
 .ai-box { border-radius: 28px; padding: 56px; border: 1px solid var(--border); position: relative; overflow: hidden;
