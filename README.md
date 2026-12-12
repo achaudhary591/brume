@@ -91,6 +91,7 @@ distributed as notarized direct downloads for the same reason.
 | Hosting | GitHub Pages serves branch `main`, folder `/` (root). There is no build step, and Jekyll is off (`.nojekyll`). |
 | Domain | The `CNAME` file holds `brume.plumoratech.com`. The DNS record, in the Hostinger zone for `plumoratech.com`, is `brume` CNAME → `achaudhary591.github.io.` |
 | HTTPS | GitHub Pages issues the certificate (Let's Encrypt). **Enforce HTTPS** is on in Settings → Pages. |
+| Verified domain | `plumoratech.com` is verified for GitHub Pages on the `achaudhary591` account (TXT `_github-pages-challenge-achaudhary591`), so no other account can publish a Pages site on its subdomains. Keep that TXT record. |
 | Downloads | GitHub Releases of this repository. Bandwidth is free and the `latest/download` URL never changes. |
 
 ### Files
