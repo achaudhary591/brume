@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Brume</title>
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B58CFF"/>
+      <stop offset="0.5" stop-color="#7C8CFF"/>
+      <stop offset="1" stop-color="#5EE7FF"/>
+    </linearGradient>
+    <mask id="haze">
+      <rect width="512" height="512" fill="white"/>
+      <rect x="0" y="273.4" width="512" height="19.5" fill="black"/>
+      <rect x="0" y="342.8" width="512" height="29.2" fill="black"/>
+      <rect x="0" y="408.6" width="512" height="38.9" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="256" cy="256" r="256" fill="url(#sun)" mask="url(#haze)"/>
+</svg>
