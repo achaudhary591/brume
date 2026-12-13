@@ -50,10 +50,10 @@ licence. This website has no cookies and no trackers; its only script remembers 
 
 ## Download
 
-Brume is nearly ready for its public release. Until then, the site's buttons ask for early access by email
-([contact@plumoratech.com](mailto:contact@plumoratech.com?subject=Brume%20early%20access)).
+Brume is in **public beta**: every feature, Pro included, is free while the beta lasts. Purchases open with
+version 1.0.
 
-From the first release on, every version is attached to this repository's
+Every version is attached to this repository's
 [Releases](https://github.com/achaudhary591/brume/releases) as a **Developer ID-signed, Apple-notarized DMG**, and
 the site links straight to the latest one:
 
@@ -139,8 +139,8 @@ python3 -m http.server 4190 --bind 127.0.0.1   # then open http://127.0.0.1:4190
    certificate, notarizes it (`xcrun notarytool`, keychain profile `brume`) and staples the ticket.
 2. Create a release in this repository tagged `v<version>` (for example `v1.0.0`). Attach the DMG named exactly
    **`Brume.dmg`**, so the `latest/download` link keeps working, and put its SHA-256 in the release notes.
-3. For the first release only: in `index.html`, point both buttons marked `data-download` at the download URL
-   above, change their text to "Download for Mac", and remove "Public release coming soon".
+3. When purchases open (1.0): change the beta wording in `index.html` (hero fine print, pricing note, download band,
+   buttons marked `data-download`) back to "Download for Mac" and the paid tiers.
 4. When in-app updates are switched on, add the Sparkle feed to this repository as `appcast.xml`, so it is served
    at `https://brume.plumoratech.com/appcast.xml`. Sign it with the EdDSA key, which only the release machine holds.
 

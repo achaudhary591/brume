@@ -1,0 +1,16 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Brume</title>
+        <item>
+            <title>0.1.0</title>
+            <pubDate>Sun, 13 Dec 2026 12:17:41 +0530</pubDate>
+            <link>https://brume.plumoratech.com/</link>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/achaudhary591/brume/releases/download/v0.1.0/Brume.dmg" length="4294308" type="application/octet-stream" sparkle:edSignature="H6zBGZYEealPduz2UYBsZN3RkbYGTNZsSxOCWx7YNbSUYbkCJsllSnvuVG48OW9X/QNbhG7ylvBPumkDufZTDA=="/>
+        </item>
+    </channel>
+</rss>
