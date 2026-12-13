@@ -5,34 +5,71 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Brume — a fast, private Mac cleaner with on-device AI</title>
-  <meta name="description" content="Brume shows where your Mac's disk space went, safely clears regenerable junk to the Trash and uninstalls apps with their leftovers. Native for Apple silicon, with on-device Apple Intelligence. No account, no telemetry." />
+  <title>Brume: Mac Cleaner &amp; Disk Space Analyzer with On-Device AI</title>
+  <meta name="description" content="See where your Mac&#39;s disk space went, clean junk safely to the Trash and uninstall apps with their leftovers. Native for Apple silicon, with on-device AI." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://brume.plumoratech.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
   <link rel="icon" type="image/svg+xml" href="/assets/brume-mark.svg" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta name="theme-color" content="#07070d" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Brume" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://brume.plumoratech.com/" />
-  <meta property="og:title" content="Brume — a fast, private Mac cleaner with on-device AI" />
+  <meta property="og:title" content="Brume: Mac Cleaner &amp; Disk Space Analyzer with On-Device AI" />
   <meta property="og:description" content="See where your disk space went. Clean safely to the Trash. Uninstall apps with their leftovers. Everything runs on your Mac." />
   <meta property="og:image" content="https://brume.plumoratech.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Brume app icon and the words: Clear the mist. Get your space back." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Brume: Mac Cleaner &amp; Disk Space Analyzer with On-Device AI" />
+  <meta name="twitter:description" content="See where your disk space went. Clean safely to the Trash. Uninstall apps with their leftovers. Everything runs on your Mac." />
+  <meta name="twitter:image" content="https://brume.plumoratech.com/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Brume app icon and the words: Clear the mist. Get your space back." />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/theme.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Brume",
-    "operatingSystem": "macOS 14 or later (Apple silicon)",
-    "applicationCategory": "UtilitiesApplication",
-    "description": "A native Mac app that analyzes disk usage, safely cleans regenerable junk to the Trash and uninstalls apps with their leftovers, with on-device AI.",
-    "url": "https://brume.plumoratech.com/",
-    "image": "https://brume.plumoratech.com/assets/brume-icon-512.png",
-    "publisher": { "@type": "Organization", "name": "Plumora Technologies Pvt Ltd", "url": "https://plumoratech.com" }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://plumoratech.com/#organization",
+        "name": "Plumora Technologies Pvt Ltd",
+        "url": "https://plumoratech.com",
+        "email": "contact@plumoratech.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://brume.plumoratech.com/#website",
+        "name": "Brume",
+        "url": "https://brume.plumoratech.com/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://plumoratech.com/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://brume.plumoratech.com/#app",
+        "name": "Brume",
+        "operatingSystem": "macOS 14 or later",
+        "processorRequirements": "Apple silicon",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Disk cleaner and analyzer",
+        "description": "A native Mac app that shows where disk space went, cleans regenerable junk safely to the Trash and uninstalls apps with their leftovers, with on-device AI. No account, no telemetry.",
+        "url": "https://brume.plumoratech.com/",
+        "image": "https://brume.plumoratech.com/assets/brume-icon-512.png",
+        "screenshot": "https://brume.plumoratech.com/assets/og-image.png",
+        "featureList": ["Disk space analyzer with a treemap", "Safe cleaner that moves items to the Trash", "App uninstaller that removes leftovers", "On-device AI disk summary", "Menu bar status", "Command-line tool"],
+        "offers": [
+          { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Brume Pro", "price": "19", "priceCurrency": "USD" }
+        ],
+        "publisher": { "@id": "https://plumoratech.com/#organization" }
+      }
+    ]
   }
   </script>
 </head>
@@ -64,7 +101,7 @@
       <div class="mist" aria-hidden="true"></div>
       <div class="wrap">
         <img class="icon-hero" src="/assets/brume-icon-512.webp" alt="Brume app icon" width="128" height="128" />
-        <div class="pill"><i></i> Native for Apple silicon · on-device AI</div>
+        <div class="pill"><i></i> Mac cleaner &amp; disk analyzer · Apple silicon · on-device AI</div>
         <h1 id="hero-title">Clear the mist. <span class="grad">Get your space back.</span></h1>
         <p class="lead">
           Brume shows exactly where your disk space went, clears junk that’s safe to remove, and uninstalls apps
