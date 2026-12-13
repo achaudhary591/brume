@@ -13,7 +13,7 @@
   <a href="https://brume.plumoratech.com/"><b>brume.plumoratech.com</b></a> ·
   <a href="https://github.com/achaudhary591/brume/releases/latest/download/Brume.dmg"><b>Download</b></a> ·
   <a href="https://brume.plumoratech.com/install.html">Install guide</a> ·
-  <a href="https://youtu.be/-wVjr_Ffsak">Watch the tour</a> ·
+  <a href="https://youtu.be/otVTl0hIFNY">Watch the tour</a> ·
   <a href="https://github.com/achaudhary591/brume/releases">Releases</a> ·
   <a href="https://brume.plumoratech.com/privacy.html">Privacy</a> ·
   <a href="mailto:contact@plumoratech.com">Contact</a>
@@ -161,7 +161,7 @@ Free during the public beta. From version 1.0:
 ```
 index.html       Landing page: features, safety, on-device AI, pricing, FAQ, download
 assets/brume-tour.mp4  34-second product tour (720p, self-hosted so the page loads no YouTube player); also on
-                 YouTube: https://youtu.be/-wVjr_Ffsak (channel @plumoratech)
+                 YouTube: https://youtu.be/otVTl0hIFNY (channel @plumoratech)
 install.html     Install guide: requirements, steps, Full Disk Access, helper, CLI, updates, uninstall
 privacy.html     Privacy policy for the app and the website
 404.html         Not-found page (GitHub Pages serves it automatically)
