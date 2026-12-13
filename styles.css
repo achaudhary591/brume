@@ -240,6 +240,25 @@ footer a:hover { color: var(--text); }
 .doc ul { padding-left: 20px; display: grid; gap: 6px; margin: 8px 0; }
 .doc a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
 
+.doc h3 { font-size: 18px; margin: 24px 0 8px; }
+.doc strong { color: var(--text); }
+.doc code { font: 500 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; color: var(--text); }
+.doc pre { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; overflow-x: auto; margin: 12px 0 18px; }
+.doc pre code { background: none; border: 0; padding: 0; font-size: 13.5px; line-height: 1.7; }
+.doc .btn { text-decoration: none; }
+.doc .btn-primary { color: var(--on-mist); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.doc .toc a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 12px; }
+.doc .toc a:hover { border-color: color-mix(in srgb, var(--indigo) 50%, var(--border)); }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 14px 0; display: grid; gap: 14px; }
+.steps > li { counter-increment: step; position: relative; padding: 16px 18px 16px 60px; border: 1px solid var(--border); background: var(--surface); border-radius: 16px; }
+.steps > li::before { content: counter(step); position: absolute; left: 18px; top: 15px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--mist-x); color: var(--on-mist); }
+.steps .step-title { display: block; margin-bottom: 4px; }
+.steps p { margin-top: 6px; }
+.qa dt { font-weight: 600; color: var(--text); margin-top: 16px; }
+.qa dd { color: var(--muted); margin: 4px 0 0; }
+
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr 1fr; }
   .split { grid-template-columns: 1fr; gap: 36px; }

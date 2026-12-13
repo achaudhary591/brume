@@ -11,6 +11,8 @@
 
 <p align="center">
   <a href="https://brume.plumoratech.com/"><b>brume.plumoratech.com</b></a> ·
+  <a href="https://github.com/achaudhary591/brume/releases/latest/download/Brume.dmg"><b>Download</b></a> ·
+  <a href="https://brume.plumoratech.com/install.html">Install guide</a> ·
   <a href="https://github.com/achaudhary591/brume/releases">Releases</a> ·
   <a href="https://brume.plumoratech.com/privacy.html">Privacy</a> ·
   <a href="mailto:contact@plumoratech.com">Contact</a>
@@ -48,31 +50,90 @@ Brume has no account, no telemetry and no analytics. It goes online only to chec
 licence. This website has no cookies and no trackers; its only script remembers your light/dark choice in your browser. The full policy is at
 [brume.plumoratech.com/privacy.html](https://brume.plumoratech.com/privacy.html).
 
-## Download
+## Install
 
 Brume is in **public beta**: every feature, Pro included, is free while the beta lasts. Purchases open with
-version 1.0.
+version 1.0. The full illustrated guide is at **[brume.plumoratech.com/install.html](https://brume.plumoratech.com/install.html)**.
 
-Every version is attached to this repository's
-[Releases](https://github.com/achaudhary591/brume/releases) as a **Developer ID-signed, Apple-notarized DMG**, and
-the site links straight to the latest one:
+### Requirements
 
-```
-https://github.com/achaudhary591/brume/releases/latest/download/Brume.dmg
-```
+- A Mac with **Apple silicon** (M1 or later). Intel Macs aren't supported.
+- **macOS 14 Sonoma** or later. The AI summary also needs macOS 26 with Apple Intelligence turned on.
 
-To check a download before you open it:
+Check under Apple menu › **About This Mac**: "Chip" should be Apple M1 or newer, and "macOS" 14 or higher.
+
+### Steps
+
+1. **Download** [`Brume.dmg`](https://github.com/achaudhary591/brume/releases/latest/download/Brume.dmg) (about 4 MB).
+   This link always points to the newest release.
+2. **Open** `Brume.dmg` from your Downloads folder. A window shows Brume and an Applications folder.
+3. **Drag Brume onto Applications.** Then eject the disk image (⏏ next to "Brume" in Finder's sidebar) and delete the DMG.
+4. **Open Brume** from Applications. macOS asks "Brume is an app downloaded from the Internet. Are you sure you want
+   to open it?": click **Open**. Brume is Developer ID-signed and notarized by Apple, so there's no "unidentified
+   developer" warning and no security setting to change.
+5. **Allow Full Disk Access** (recommended). On first launch, click **Open Privacy Settings**, turn on Brume in the
+   Full Disk Access list (not listed? click **Show Brume in Finder** and drag it in), then reopen Brume if macOS asks.
+   Without it Brume runs in a limited mode and says which folders it couldn't see. Brume only measures sizes and
+   names; it never reads file contents.
+
+### Optional
+
+- **Helper**, to uninstall apps only an administrator can remove (App Store apps, Xcode): Settings (⌘,) › Helper ›
+  **Install Helper…**, then turn on Brume in System Settings › General › Login Items & Extensions.
+- **Command-line tool**: Settings › Command Line › **Install** links `brume` into `~/.local/bin` (no password needed).
+
+  ```sh
+  brume status                # disk space, memory, CPU
+  brume analyze ~/Library     # what's using space here
+  brume scan                  # what can be cleaned
+  brume clean                 # dry run; --apply cleans (moves to the Trash)
+  brume uninstall "App Name"  # dry run; --apply removes the app and its leftovers
+  ```
+
+### Updates
+
+Brume checks for updates itself and asks before installing. Check now from Brume menu › **Check for Updates…**;
+turn automatic checks off in Settings › General. A check sends the app version only.
+
+### Verify a download (optional)
 
 ```sh
 spctl -a -vv -t open --context context:primary-signature ~/Downloads/Brume.dmg   # expect: accepted, source=Notarized Developer ID
 shasum -a 256 ~/Downloads/Brume.dmg                                              # compare with the release notes
 ```
 
-**Why isn't Brume on the Mac App Store?** Apps from the App Store must run in Apple's sandbox. The sandbox doesn't
+Every version and its SHA-256 is on [Releases](https://github.com/achaudhary591/brume/releases).
+
+### Uninstall
+
+1. Helper installed? Settings › Helper › **Remove**. Command-line tool? `rm ~/.local/bin/brume`.
+2. Quit Brume (⌘Q) and drag it from Applications to the Trash.
+3. To remove its history too, delete `~/Library/Application Support/Brume` (disk-size history and the log of what
+   Brume moved to the Trash).
+
+### Troubleshooting
+
+| You see | Do this |
+|---|---|
+| "Not supported on this type of Mac" | It's an Intel Mac; Brume needs Apple silicon. |
+| "Can't be used with this version of macOS" | Update to macOS 14 Sonoma or later. |
+| "Damaged and can't be opened" | Delete the DMG, download again, and run the checks above. |
+| Still "Limited access" after allowing Full Disk Access | Quit and reopen Brume. |
+| Helper "Waiting for approval" | Turn on Brume in System Settings › General › Login Items & Extensions. |
+
+Questions: [contact@plumoratech.com](mailto:contact@plumoratech.com).
+
+### Why isn't Brume on the Mac App Store?
+
+Apps from the App Store must run in Apple's sandbox. The sandbox doesn't
 allow the disk-wide access or the privileged helper that a cleaner needs. Most Mac utilities like Brume are
 distributed as notarized direct downloads for the same reason.
 
-| Free | Pro: US$19, paid once |
+## Pricing
+
+Free during the public beta. From version 1.0:
+
+| Free | Pro: US$19, paid once | Pro: US$19, paid once |
 |---|---|
 | Full disk scan and analyzer | Unlimited cleanup |
 | Cleanup of up to 2 GB a month | Uninstalls apps with their leftovers |
@@ -98,6 +159,7 @@ distributed as notarized direct downloads for the same reason.
 
 ```
 index.html       Landing page: features, safety, on-device AI, pricing, FAQ, download
+install.html     Install guide: requirements, steps, Full Disk Access, helper, CLI, updates, uninstall
 privacy.html     Privacy policy for the app and the website
 404.html         Not-found page (GitHub Pages serves it automatically)
 styles.css       All styles: dark theme first; light theme via the toggle or the system setting
